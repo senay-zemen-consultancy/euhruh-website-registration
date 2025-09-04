@@ -1,0 +1,81 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="for.css">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Kite+One&family=Love+Ya+Like+A+Sister&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="form.css">
+    <title>REGISTRATION</title>
+    
+     <meta property="og:description" content=" if you don't have an account you've to register to the website">
+
+  <!-- Image (the picture in the preview) -->
+  <meta property="og:image" content="https://i.postimg.cc/jjWrZtNd/fca44ca0744388dd37d935a19c9245f0.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta property="og:type" content="website">
+</head>
+
+<body>
+    <br><br><br><br>
+    <h2>you don't have an account please Register.</h2>
+    <br><br><br><br><br>
+    
+    <form class="contact" id="contact-form">
+         <br><br>
+        <label for="firstname">First name</label><br><br>
+        <input class="a" id="firstname" type="text" placeholder="First name" required name="firstname">
+        <br><br><br>
+        
+        <label for="lastname">Last name</label><br><br>
+       <input class="a" id="lastname" type="text" placeholder="Last name" required name="lastname">
+        <br><br><br>
+        
+        <label for="tel">phone number</label><br><br>
+        <input class="a" id="tel" type="tel" placeholder="09 xxx xx xxx" required name="tel">
+        <br><br><br>
+        
+        <label for="email">Email</label><br><br>
+        <input class="a" id="email" type="email" placeholder="example@gmail.com" required name="email">
+        <br><br><br>
+        
+        <label for="password">Password</label><br><br>
+        <input class="a" id="password" type="password" placeholder="password" required name="password">
+        <br><br><br>
+        
+        
+        <br><br><br>
+        <input onclick="order(event)" id="submit" type="submit" value="Register">
+    <br><br><br><br>
+    </form>
+    
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+    // Initialize EmailJS with your public key
+    emailjs.init("ik6GnU3kC2FSbmodq"); // replace with your actual Public Key
+    
+    document.getElementById("contact-form").addEventListener("submit", function(event) {
+        event.preventDefault(); // prevent page reload
+        
+        emailjs.sendForm('service_z64mews', 'template_946vymg', this) // replace with your Service ID & Template ID
+            .then(function() {
+                alert("Thank you For Registering.");
+                // Optional: reset the form after sending
+                document.getElementById("contact-form").reset();
+            }, function(error) {
+                console.error("EmailJS error:", error);
+                alert("Failed to send message. Check console for details.");
+            });
+    });
+</script>
+    
+    
+</body>
+
+</html>
